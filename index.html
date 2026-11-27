@@ -48,6 +48,8 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:4px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mut);font-weight:600;font-size:.78rem;white-space:normal}
 td.p{color:var(--mut)}
+td[data-s]{cursor:pointer}td[data-s]:hover{background:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 td.m{color:var(--bad);font-weight:700;text-decoration:underline}
 td.y{background:var(--ybg);color:var(--ytx);font-weight:700}
 @media(prefers-reduced-motion:reduce){#bar{transition:none!important}}
@@ -58,23 +60,31 @@ td.y{background:var(--ybg);color:var(--ytx);font-weight:700}
 
 <section id="s0">
   <h1>Verbo em Jogo</h1>
-  <p class="sub">Study four verbs, answer against the clock, then review what you missed. Each round has 20 questions and three lives.</p>
+  <p class="sub">Pick your tenses, study four verbs, then answer. Each round has 20 questions and three lives.</p>
   <p class="mut" style="margin-bottom:0">Which forms do you want to practise? Whether a verb is regular or irregular depends on the tense (for example, ir is regular in the imperfeito).</p>
   <div class="seg" id="grp">
     <button data-g="r">Regular</button><button data-g="i">Irregular, by family</button><button data-g="t" class="on">All</button>
   </div>
-  <div class="seg"><button id="vtg" aria-pressed="false">Include “vós”: no</button><button id="aud" class="on" aria-pressed="true">Audio: yes</button><button id="cum" aria-pressed="false">Verbs: this level only</button><button id="voz" aria-pressed="false">Auto voice: no</button></div>
-  <button class="lvb" data-l="A1"><b>A1</b><small>Presente (present) and imperativo (imperative)</small></button>
-  <button class="lvb" data-l="A2"><b>A2</b><small>Pretérito perfeito (simple past) and pretérito imperfeito (imperfect)</small></button>
-  <button class="lvb" data-l="B1"><b>B1</b><small>Futuro (future), condicional (conditional) and infinitivo pessoal (personal infinitive)</small></button>
-  <button class="lvb" data-l="B2"><b>B2</b><small>Subjunctive: presente, imperfeito and futuro do conjuntivo</small></button>
+  <div class="seg"><button id="vtg" aria-pressed="false">Include “vós”: no</button><button id="aud" class="on" aria-pressed="true">Audio: yes</button><button id="cum" aria-pressed="false">Verbs: chosen levels only</button><button id="voz" aria-pressed="false">Auto voice: no</button></div>
+  <p class="mut" style="margin:16px 0 4px"><b>1. Choose the tenses</b> (one or more). The letters show the language level.</p>
+  <div class="seg" id="lvs"><button data-lv="A1">All A1</button><button data-lv="A2">All A2</button><button data-lv="B1">All B1</button><button data-lv="B2">All B2</button></div>
+  <div class="seg" id="tns"></div>
+  <p class="mut" style="margin:16px 0 4px"><b>2. Pace</b></p>
+  <div class="seg" id="pace"><button data-p="relaxed" class="on">Relaxed</button><button data-p="normal">Normal</button><button data-p="none">No clock</button></div>
+  <p class="tip" style="margin:4px 0">Relaxed gives double the time. Normal is 15 seconds (20 for the subjunctive). No clock has no timer and no time bonus.</p>
+  <div id="chw"><p class="mut" style="margin:16px 0 4px"><b>3. Irregular verbs to practise</b> (optional: none selected = all)</p><div class="seg" id="chips"></div></div>
+  <button class="btn" id="go0" disabled>Start</button>
+  <button class="btn g" id="wr">Practise what I got wrong</button>
+  
+  
+  
   <p id="best" class="tip"></p>
-  <p class="tip">For accents, use the buttons below the answer box.</p>
+  <p class="tip">For accents, use the buttons below the answer box.<br>Audio uses your device’s Portuguese voice. It is computer-generated and may mispronounce some forms. If in doubt, check with your teacher or textbook.</p>
 </section>
 
 <section id="s3" class="h">
   <h1>Study first</h1>
-  <p class="sub">These are the verbs for this round. Memorise the forms, then start.</p>
+  <p class="sub">These are the verbs for this round. Memorise the forms, then start. Tap any form to hear it (the voice is computer-generated and may not sound perfect).</p>
   <p class="tip" id="sn"></p>
   <div id="ex"></div>
   <div id="tb"></div>
@@ -185,8 +195,8 @@ function gb(l){try{return +localStorage.getItem("vj-best"+l)||0}catch(e){return 
 function sb(l,n){try{localStorage.setItem("vj-best"+l,n)}catch(e){}}
 function gm(l){try{return JSON.parse(localStorage.getItem("vj-ok"+l))||[]}catch(e){return []}}
 function sm(l,a){try{localStorage.setItem("vj-ok"+l,JSON.stringify(a))}catch(e){}}
-function gf(l){try{return JSON.parse(localStorage.getItem("vj-f"+l))||{}}catch(e){return {}}}
-function sf(l,o){try{localStorage.setItem("vj-f"+l,JSON.stringify(o))}catch(e){}}
+function gf(l){try{return JSON.parse(localStorage.getItem("vj-fx"))||{}}catch(e){return {}}}
+function sf(l,o){try{localStorage.setItem("vj-fx",JSON.stringify(o))}catch(e){}}
 const FAM=[["ser","ir","estar","ter"],["fazer","dizer","trazer","poder","querer"],["ver","vir","dar","saber"],["haver","ler","ouvir","dormir"],["pressupor","propor","manter","contribuir","diminuir"]];
 const FN=["Família 1: ser e ir têm formas iguais no pretérito perfeito (fui, foste, foi…) e estar e ter seguem o mesmo molde (estive/tive, esteve/teve, estiveram/tiveram).","Família 2: radical irregular no pretérito perfeito (fiz, disse, trouxe, pude, quis) e na 1.ª pessoa do presente (faço, digo, trago, posso, quero). No futuro e no condicional, fazer, dizer e trazer são irregulares (farei, direi, trarei).","Família 3: formas curtas e com acento (vê, vem, dá; veem, vêm, dão). Ver e vir rimam (vemos/vimos, via/vinha)."];
 const FT=[["perf"],["perf","pres","fut","cond"],["pres"]];
@@ -224,21 +234,21 @@ const irr=(v,t)=>{const b=v.endsWith("-se")?v.slice(0,-3):v;return get(b,t).some
 const ing=(v,t)=>G=="i"?irr(v,t):G=="r"?!irr(v,t):true;
 const kf=x=>x.v+"|"+x.t+"|"+x.i;
 const forms=(v,t)=>get(v,t).map((a,i)=>a&&(V||i!=4)?i:-1).filter(i=>i>=0);
-const vdone=(v,l,f)=>LV[l].t.filter(t=>ing(v,t)).every(t=>forms(v,t).every(i=>(f[v+"|"+t+"|"+i]||0)>=2));
+const vdone=(v,l,f)=>cfg.t.filter(t=>ing(v,t)).every(t=>forms(v,t).every(i=>(f[v+"|"+t+"|"+i]||0)>=2));
 function cand(vv){let a=pool.filter(x=>x.v==vv);if(I[vv]){const n=a.filter(x=>(F[kf(x)]||0)<2),u=n.filter(x=>!sn[kf(x)]);a=u.length?u:n.length?n:a}return a}
 function show(id){["s0","s1","s2","s3","s4"].forEach(x=>$("#"+x).classList.toggle("h",x!=id))}
 function menu(){voiceStop();
-  $("#best").textContent="Records: "+["A1","A2","B1","B2"].map(l=>l+" "+gb(l)).join("  |  ");
+  $("#best").textContent="";
   show("s0");
 }
 function tbl(ts,m){
   return vs.map(v=>{
     const tt=vt[v]||ts,cols=tt.map(t=>get(v,t));
     return '<div class="vt" lang="pt-PT"><h3>'+v+'</h3><div class="sc"><table><thead><tr><th></th>'+tt.map(t=>"<th>"+TS[t]+"</th>").join("")+"</tr></thead><tbody>"+
-      P.map((p,i)=>(i==4&&!V)?"":"<tr><td class='p'>"+p+"</td>"+cols.map((c,j)=>"<td"+(m&&m[v+"|"+tt[j]+"|"+i]?" class='m'":m&&ax[v+"|"+tt[j]+"|"+i]?" class='y'":"")+">"+(c[i]||"–")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div>";
+      P.map((p,i)=>(i==4&&!V)?"":"<tr><td class='p'>"+p+"</td>"+cols.map((c,j)=>"<td"+(m&&m[v+"|"+tt[j]+"|"+i]?" class='m'":m&&ax[v+"|"+tt[j]+"|"+i]?" class='y'":"")+(c[i]?" data-s=\""+c[i]+"\"":"")+">"+(c[i]||"–")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div>";
   }).join("");
 }
-function study(l){
+function study_old(l){
   lk=l;cfg=LV[l];
   const all=LVP(l).filter(v=>LV[l].t.some(t=>ing(v,t))),mm=gm(l);
   if(!all.length){$("#best").textContent="At this level there are no "+(G=="i"?"irregular":"regular")+" forms in the chosen verbs. Try “All” or the cumulative verb lists.";show("s0");return}F=gf(l);let nt="",fi=-1,dn=v=>I[v]?vdone(v,l,F):mm.includes(v),src=all.filter(v=>!dn(v));
@@ -251,7 +261,7 @@ function study(l){
 function begin(){
   pool=[];
   vs.forEach(v=>vt[v].forEach(t=>get(v,t).forEach((a,i)=>{if(a&&(V||i!=4)&&(!IMS[v]||IMS[v].includes(i)))pool.push({v,t,i,a})})));
-  lives=3;score=0;streak=0;asked=0;right=0;miss={};last="";cnt={};ev={};sn={};ax={};F=gf(lk);rq=pool.filter(x=>F[kf(x)]===-1).slice(0,4).map(c=>({c,d:0}));
+  lives=3;score=0;streak=0;asked=0;right=0;miss={};last="";cnt={};ev={};sn={};ax={};F=gf();if(WR)pool=pool.filter(x=>F[kf(x)]===-1);if(!pool.length){$("#best").textContent="Nothing to practise with this selection.";show("s0");return}rq=pool.filter(x=>F[kf(x)]===-1).slice(0,4).map(c=>({c,d:0}));
   paused=false;pend=false;clearTimeout(advT);show("s1");hud();next();if(AV&&SR)voiceStart();
 }
 function hud(){
@@ -272,12 +282,12 @@ function next(){
   $("#fb").textContent="";$("#fb").className="";
   inp.value="";inp.disabled=false;inp.focus();
   bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;
-  bar.style.transition="width "+cfg.s+"s linear";bar.style.width="0%";
-  dl=Date.now()+cfg.s*1000;
-  clearTimeout(tm);tm=setTimeout(()=>fin(null),cfg.s*1000);if(AV&&SR)setTimeout(am,700);
+  $(".track").style.display=MU()?"":"none";if(MU()){bar.style.transition="width "+cfg.s*MU()+"s linear";bar.style.width="0%"}
+  dl=Date.now()+cfg.s*MU()*1000;
+  clearTimeout(tm);if(MU())tm=setTimeout(()=>fin(null),cfg.s*MU()*1000);if(AV&&SR)setTimeout(am,700);
 }
 function fin(a,alts){
-  if(locked)return;locked=true;clearTimeout(tm);
+  if(locked)return;locked=true;lockedAt=Date.now();clearTimeout(tm);
   const w=getComputedStyle(bar).width;bar.style.transition="none";bar.style.width=w;
   inp.disabled=true;asked++;
   const c=cur.a,g=a===null?"":a.trim().toLowerCase();
@@ -285,35 +295,35 @@ function fin(a,alts){
   if(g==c){ok=true;msg="Correct!"}else if(alts&&(alts.some(x=>vn(x)==vn(c))||fz(alts[0],c))){ok=true;msg="Correct!"+(SH&&vn(alts[0])!=vn(c)?"<br><small>The recogniser wrote “"+String(alts[0]).replace(/</g,"&lt;")+"”, but the sound matched.</small>":"")}
   else if(g&&sp(g)==sp(c)&&!cfg.t.some(t=>get(cur.v,t).includes(g))){ok=true;ax[kf(cur)]=1;msg="Correct!"}
   if(ok){
-    right++;streak++;say(cur.a);const kk=kf(cur);if(I[cur.v]&&!cur.r&&!sn[kk])F[kk]=Math.max(0,F[kk]||0)+1;
+    right++;streak++;say(cur.a);const kk=kf(cur);if(!cur.r&&!sn[kk])F[kk]=Math.max(0,F[kk]||0)+1;
     const rem=Math.max(0,(dl-Date.now())/1000);
-    score+=10+Math.round(rem)+Math.min(streak,5)*2;
+    score+=10+(MU()?Math.round(10*rem/(cfg.s*MU())):0)+Math.min(streak,5)*2;
     if(streak%5==0)msg+=" "+streak+" in a row!";
   }else{
-    lives--;streak=0;miss[cur.v+"|"+cur.t+"|"+cur.i]=1;ev[cur.v]=1;if(I[cur.v]&&!cur.r)F[kf(cur)]=-1;if(!cur.r)rq.push({c:{v:cur.v,t:cur.t,i:cur.i,a:cur.a,r:1},d:asked+3});
+    lives--;streak=0;say(cur.a);miss[cur.v+"|"+cur.t+"|"+cur.i]=1;ev[cur.v]=1;if(!cur.r)F[kf(cur)]=-1;if(!cur.r)rq.push({c:{v:cur.v,t:cur.t,i:cur.i,a:cur.a,r:1},d:asked+3});
     msg=(a===null?"Time’s up. ":"Not quite. ")+"It was <b>"+c+"</b>"+(alts?(SH?"<br><small>The speech recogniser heard: “"+String(a).replace(/</g,"&lt;")+"”.</small>":"<br><small>Voice recognition is not perfect: if you said it correctly, the microphone may have misheard you.</small>"):"");
   }
   if(cur.t=="perf"&&cur.i==3&&cur.v.endsWith("ar")&&!I[cur.v])
     msg+="<br><small>In European Portuguese, the pretérito takes an accent (falámos) and the present does not (falamos).</small>";
-  $("#fb").innerHTML=msg;$("#fb").className=ok?"ok":"no";sn[kf(cur)]=1;sf(lk,F);
+  if(!ok)msg+=(VO?"<br><button class='btn g' id='hr' style='width:auto;padding:6px 14px'>🔊 Hear again</button>":"")+"<br><small>Press Enter or tap here to continue. The voice is computer-generated and may not sound perfect.</small>";$("#fb").innerHTML=msg;$("#fb").className=ok?"ok":"no";sn[kf(cur)]=1;sf(lk,F);
   hud();
-  advT=setTimeout(adv,ok?1000:2200);
+  advT=setTimeout(adv,ok?1200:5000);
 }
 function end(){
-  const best=Math.max(gb(lk),score);sb(lk,best);const nm=vs.filter(v=>I[v]?vdone(v,lk,F):(cnt[v]||0)>=3&&!ev[v]);if(nm.length){const mm=gm(lk);nm.forEach(v=>{if(!mm.includes(v))mm.push(v)});sm(lk,mm)}
+  const best=Math.max(gb(lk),score);sb(lk,best);const nm=WR?[]:vs.filter(v=>I[v]?vdone(v,lk,F):(cnt[v]||0)>=3&&!ev[v]);if(nm.length){const mm=gm(lk);nm.forEach(v=>{if(!mm.includes(v))mm.push(v)});sm(lk,mm)}
   $("#fs").textContent=score+" points";
   const acc=asked?Math.round(right/asked*100):0,n=Object.keys(miss).length;
-  $("#fd").textContent=right+" of "+asked+" correct ("+acc+"%). "+(score>=best&&score>0?"New record!":"Level record: "+best+".")+(nm.length?" Verbs mastered this round: "+nm.join(", ")+".":"");
+  $("#fd").textContent=right+" of "+asked+" correct ("+acc+"%). "+(score>=best&&score>0?"New record!":"Record for this selection: "+best+".")+(nm.length?" Verbs mastered this round: "+nm.join(", ")+".":"");
   $("#fe").innerHTML="<p><b>Review the verbs</b>"+(n?". Underlined in red: the forms you missed":"")+(Object.keys(ax).length?(n?"; in yellow: the ones you got right without the accent":". In yellow: the forms you got right without the accent"):"")+".</p>"+tbl(cfg.t,miss);
   voiceStop();show("s2");window.scrollTo(0,0);
 }
 document.querySelectorAll("#grp button").forEach(b=>b.onclick=()=>{
-  G=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x==b));
+  G=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x==b));buildChips();
 });
 document.querySelectorAll(".lvb").forEach(b=>b.onclick=()=>study(b.dataset.l));
 $("#beg").onclick=begin;$("#same").onclick=begin;
 $("#vtg").onclick=e=>{V=!V;e.target.classList.toggle("on",V);e.target.setAttribute("aria-pressed",V);e.target.textContent="Include “vós”: "+(V?"yes":"no")};
-$("#back").onclick=menu;$("#menu").onclick=menu;$("#newv").onclick=()=>study(lk);
+$("#back").onclick=menu;$("#menu").onclick=menu;$("#newv").onclick=()=>study(WR);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,AV=false;
 const vp=s=>s.toLowerCase().trim().replace(/^((que|se|quando|para)\s+)?(eu|tu|ele|ela|você|nós|vós|eles|elas|vocês)\s+/,""),vn=s=>sp(vp(s)).replace(/[\s-]/g,"");
 function mic(){
@@ -331,10 +341,11 @@ function am(){if(locked)return;if(window.speechSynthesis&&speechSynthesis.speaki
 $("#mic").onclick=mic;
 $("#voz").onclick=e=>{AV=!AV;e.target.classList.toggle("on",AV);e.target.setAttribute("aria-pressed",AV);e.target.textContent="Auto voice: "+(AV?"yes":"no")};
 if(!SR){$("#mic").style.display="none";const vz=$("#voz");vz.disabled=true;vz.textContent="Voice not available in this browser"}
-$("#cum").onclick=e=>{CUM=!CUM;e.target.classList.toggle("on",CUM);e.target.setAttribute("aria-pressed",CUM);e.target.textContent="Verbs: "+(CUM?"cumulative":"this level only")};
+$("#cum").onclick=e=>{CUM=!CUM;e.target.classList.toggle("on",CUM);e.target.setAttribute("aria-pressed",CUM);e.target.textContent="Verbs: "+(CUM?"cumulative":"chosen levels only");buildChips()};
 let AU=true,VO=null;
 function pv(){const a=window.speechSynthesis?speechSynthesis.getVoices():[];VO=a.find(x=>x.lang.replace("_","-")=="pt-PT")||null;const b=$("#aud");b.classList.toggle("on",AU&&!!VO);b.setAttribute("aria-pressed",AU&&!!VO);b.textContent=VO?"Audio: "+(AU?"yes":"no"):"Audio unavailable (no pt-PT voice)"}
-function say(t){if(!AU||!VO)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=VO;u.lang="pt-PT";u.rate=.9;quietUntil=Date.now()+3000;u.onend=()=>{quietUntil=Date.now()+800};speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(AU)speak(t)}
+function speak(t){if(!VO)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=VO;u.lang="pt-PT";u.rate=.9;quietUntil=Date.now()+3000;u.onend=()=>{quietUntil=Date.now()+800};speechSynthesis.speak(u)}catch(e){}}
 $("#aud").onclick=()=>{if(!VO)return;AU=!AU;pv()};
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=pv;
 pv();
@@ -364,7 +375,7 @@ function pause(){
 function resume(){
   if(!paused)return;paused=false;show("s1");
   if(pend){pend=false;adv()}
-  else if(!locked){inp.focus();void bar.offsetWidth;bar.style.transition="width "+remMs/1000+"s linear";bar.style.width="0%";dl=Date.now()+remMs;tm=setTimeout(()=>fin(null),remMs)}
+  else if(!locked){inp.focus();if(MU()){void bar.offsetWidth;bar.style.transition="width "+remMs/1000+"s linear";bar.style.width="0%";dl=Date.now()+remMs;tm=setTimeout(()=>fin(null),remMs)}}
   if(wasV)voiceStart();
 }
 $("#pz").onclick=pause;$("#rs").onclick=resume;
@@ -382,6 +393,54 @@ function fz(h,c){
   if(d>Math.max(1,Math.floor(ck.length*.34)))return false;
   return all.every(k=>k==ck||lev(hk,k)>d);
 }
+const TORD=["pres","imv","perf","imp","fut","cond","inf","cpres","cimp","cfut"],TLV={pres:"A1",imv:"A1",perf:"A2",imp:"A2",fut:"B1",cond:"B1",inf:"B1",cpres:"B2",cimp:"B2",cfut:"B2"};
+let SEL=["pres"],PACE="relaxed",PICK=new Set(),WR=false,lockedAt=0;
+const MU=()=>({relaxed:2,normal:1,none:0})[PACE];
+function poolVerbs(){const ls=[...new Set(SEL.map(t=>TLV[t]))],ks=Object.keys(VL),L=CUM?ks.slice(0,Math.max(...ls.map(l=>ks.indexOf(l)))+1):ls,b=L.flatMap(l=>VL[l]).concat(VL.A1.filter(v=>LV.A1.t.some(t=>irr(v,t))));return b.filter((v,i)=>b.indexOf(v)==i)}
+function setCfg(){const ts=TORD.filter(t=>SEL.includes(t));cfg={t:ts,s:Math.max(...ts.map(t=>LV[TLV[t]].s))};lk=ts.join("+")}
+function buildChips(){
+  $("#chw").style.display=G=="r"?"none":"";
+  const c=$("#chips"),vs2=poolVerbs().filter(v=>SEL.some(t=>irr(v,t)));c.innerHTML="";
+  Array.from(PICK).forEach(v=>{if(!vs2.includes(v))PICK.delete(v)});
+  vs2.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.className=PICK.has(v)?"on":"";b.onclick=()=>{PICK.has(v)?PICK.delete(v):PICK.add(v);b.classList.toggle("on",PICK.has(v))};c.appendChild(b)});
+}
+function refreshSel(){
+  document.querySelectorAll("#tns button").forEach(b=>b.classList.toggle("on",SEL.includes(b.dataset.t)));
+  document.querySelectorAll("#lvs button").forEach(b=>b.classList.toggle("on",TORD.filter(t=>TLV[t]==b.dataset.lv).every(t=>SEL.includes(t))));
+  $("#go0").disabled=!SEL.length;buildChips();
+}
+function study(w){
+  WR=!!w;F=gf();$("#best").textContent="";
+  let nt="",fi=-1,fm=null,dn,all,src;
+  if(w){
+    const bad={};Object.keys(F).forEach(k=>{if(F[k]===-1){const p=k.split("|");(bad[p[0]]=bad[p[0]]||new Set()).add(p[1])}});
+    const bv=Object.keys(bad);
+    if(!bv.length){$("#best").textContent="No mistakes to practise yet. Play a few rounds first.";show("s0");return}
+    vs=bv.sort(()=>Math.random()-.5).slice(0,4);vt={};vs.forEach(v=>vt[v]=TORD.filter(t=>bad[v].has(t)));
+    const ts=TORD.filter(t=>vs.some(v=>vt[v].includes(t)));
+    cfg={t:ts,s:Math.max(...ts.map(t=>LV[TLV[t]].s))};lk="wrong";all=bv;dn=v=>false;
+    nt="Practice round: only the forms you got wrong before. ";
+  }else{
+    setCfg();const mm=gm(lk),a0=poolVerbs().filter(v=>cfg.t.some(t=>ing(v,t)));
+    all=PICK.size&&G!="r"?a0.filter(v=>PICK.has(v)):a0;
+    if(!all.length){$("#best").textContent="With this selection there are no "+(G=="i"?"irregular ":G=="r"?"regular ":"")+"forms to practise. Try “All”, other tenses, or cumulative verbs.";show("s0");return}
+    dn=v=>I[v]?vdone(v,lk,F):mm.includes(v);src=all.filter(v=>!dn(v));
+    if(!src.length){src=all;sm(lk,mm.filter(v=>!all.includes(v)));all.forEach(v=>{if(I[v])cfg.t.forEach(t=>get(v,t).forEach((a,i)=>delete F[v+"|"+t+"|"+i]))});sf(null,F);dn=v=>false;nt="You have mastered every verb in this selection, so the list has started again. "}
+    if(G=="i"&&!PICK.size){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=fs[0];fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
+    vs=(fm||src.slice().sort(()=>Math.random()-.5)).slice(0,4);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
+  }
+  $("#sn").textContent=nt+(w?"":"Verbs already mastered in this selection: "+all.filter(dn).length+" of "+all.length+".");
+  $("#ex").innerHTML="<div class='vt'><h3>What each tense is for</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";
+  $("#tb").innerHTML=tbl(cfg.t);show("s3");window.scrollTo(0,0);
+}
+TORD.forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.t=t;b.textContent=TS[t]+" · "+TLV[t];b.title=TL[t];b.onclick=()=>{SEL=SEL.includes(t)?SEL.filter(x=>x!=t):SEL.concat(t);refreshSel()};$("#tns").appendChild(b)});
+document.querySelectorAll("#lvs button").forEach(b=>b.onclick=()=>{const ts=TORD.filter(t=>TLV[t]==b.dataset.lv),all=ts.every(t=>SEL.includes(t));SEL=all?SEL.filter(t=>!ts.includes(t)):Array.from(new Set(SEL.concat(ts)));refreshSel()});
+document.querySelectorAll("#pace button").forEach(b=>b.onclick=()=>{PACE=b.dataset.p;document.querySelectorAll("#pace button").forEach(x=>x.classList.toggle("on",x==b))});
+$("#go0").onclick=()=>study(false);$("#wr").onclick=()=>study(true);
+$("#fb").onclick=e=>{if(e.target.id=="hr"){speak(cur.a);return}if(locked&&!paused&&!$("#s1").classList.contains("h")&&Date.now()-lockedAt>400){clearTimeout(advT);adv()}};
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&locked&&!paused&&!$("#s1").classList.contains("h")&&Date.now()-lockedAt>400){clearTimeout(advT);adv()}});
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("td[data-s]");if(c)speak(c.dataset.s)});
+refreshSel();
 $("#go").onclick=()=>fin(inp.value);
 inp.addEventListener("keydown",e=>{if(e.key=="Enter")fin(inp.value)});
 "á à â ã é ê í ó ô õ ú ç".split(" ").forEach(c=>{
