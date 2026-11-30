@@ -5,91 +5,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verbo em Jogo</title>
 <style>
-:root{--ybg:#fff0b3;--ytx:#6b4e00;--bg:#eef3fa;--card:#fff;--ink:#14213d;--mut:#55627f;--blue:#1b3fa0;--sun:#f2b705;--ok:#1f8a4c;--bad:#c62f2f;--line:#c9d5ea;--bi:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ybg:#5c4a0e;--ytx:#ffe08a;--bg:#0d1630;--card:#16224a;--ink:#eef2ff;--mut:#9fb0dc;--blue:#8aa8ff;--ok:#5fd08e;--bad:#ff7b7b;--line:#2b3b72;color-scheme:dark}}
-:root[data-theme="dark"]{--ybg:#5c4a0e;--ytx:#ffe08a;--bg:#0d1630;--card:#16224a;--ink:#eef2ff;--mut:#9fb0dc;--blue:#8aa8ff;--ok:#5fd08e;--bad:#ff7b7b;--line:#2b3b72;color-scheme:dark}
+:root{--bg:#cfe6e0;--card:#fbf5e6;--ink:#143f3e;--mut:#456664;--teal:#1f6b69;--tealD:#144a49;--mint:#e3f1ec;--amber:#f5b335;--ok:#1f7a4c;--bad:#b42a2a;--line:#bcd6d1;--end:#1b3fa0;--ybg:#ffe9a8;--ytx:#5c4300;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
-.wrap{max-width:540px;margin:0 auto;padding:20px 16px 40px}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 420px at 100% 105%,#2f7f7b 0 55%,transparent 56%),radial-gradient(700px 380px at -5% -10%,#f1f8f5 0 50%,transparent 51%),linear-gradient(165deg,#d7ebe6,#92c3ba) fixed}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 44px}
+#s1,#s2,#s4{max-width:560px;margin:0 auto}#s3{max-width:780px;margin:0 auto}
 h1,h3,#pr,.big{font-family:Georgia,"Times New Roman",serif}
-h1{font-size:2.3rem;line-height:1.1;margin:.3em 0 .2em;color:var(--blue)}
+h1{font-size:27px;line-height:1.2;margin:0 0 6px;color:var(--tealD)}
 .sub,.tip,small,.mut{color:var(--mut)}
+.sub{margin:0 0 4px}
 .h{display:none}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.bic{width:54px;height:54px;flex:none;stroke:var(--tealD);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 4px 16px}
+.logo{position:relative;font:italic 700 31px/1 Georgia,serif;color:var(--tealD);transform:rotate(-3deg);padding-bottom:12px}
+.logo svg{position:absolute;left:0;bottom:0;width:100%;height:10px}
+.stp{display:flex;align-items:flex-start}
+.st{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;font-size:12.5px;text-align:center;color:var(--tealD)}
+.st b{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--tealD);color:#fff;font:700 15px system-ui,sans-serif}
+.st.on b{background:var(--amber);color:var(--ink)}.st.done b{background:var(--teal)}
+.st em{font-style:normal;font-weight:600}
+.stp u{width:30px;height:3px;background:var(--tealD);margin-top:14px}
+.card{background:var(--card);border-radius:36px 20px 32px 22px;box-shadow:0 10px 26px rgba(20,63,62,.2);padding:24px 26px}
+.ttl{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+#tns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.lvc{background:var(--mint);border-radius:18px;padding:10px 12px 12px}
+.lvc h3{margin:0 0 6px;text-align:center;background:var(--teal);color:#fff;border-radius:12px;padding:6px;font-size:18px}
+.opt,.rw,.tg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;margin:5px 0;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt{background:#ffffffa8;border-color:var(--line)}
+.opt.on{border-color:var(--teal);background:#fff}
+.opt::before,.rw::before,.tg::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--teal);background:transparent}
+.opt.on::before,.rw.on::before,.tg.on::before{background:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 3px #fff}
+.tg{width:auto}
+.tgc,.wrc{display:flex;gap:14px;align-items:center;background:var(--mint);border-radius:16px;padding:12px 16px;margin:10px 0}
+.wrc{flex-wrap:wrap}.wrc .btn{width:auto;margin:0}.wrc .tip{flex:1;min-width:220px;margin:0}
+.tgc .tip{margin:0}
+.cho{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0 6px}
+.cho button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border:2px solid var(--line);border-radius:18px;background:#ffffffa8;color:var(--tealD);font:700 21px Georgia,serif;cursor:pointer;text-align:center}
+.cho button small{font:14px system-ui,sans-serif;font-weight:400}
+.cho button.on{border-color:var(--teal);background:var(--mint)}
+.cho button::after{content:"";width:64px;height:3px;border-radius:2px;background:var(--amber)}
+.pns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.pn{background:var(--mint);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.pn h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:19px;color:var(--tealD)}
+.rw small{display:block}
+.nt{display:flex;gap:8px;font-size:13px;color:var(--mut);background:#ffffffb0;border-radius:10px;padding:9px;margin-top:8px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.foot .tip{margin:0;flex:1;display:flex;align-items:center;gap:8px;min-width:200px}
+.foot .btn{width:auto;margin:0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.seg button{flex:1 1 130px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.seg .on{border-color:var(--blue);background:var(--blue);color:var(--bg);font-weight:700}
-.lvb{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;color:var(--ink);font:inherit;cursor:pointer}
-.lvb:hover,.lvb:focus-visible{border-color:var(--blue);outline:none}
-.lvb b{display:block;font-size:1.1rem;color:var(--blue)}
+.seg button{flex:0 1 auto;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.seg .on{border-color:var(--teal);background:var(--teal);color:#fff;font-weight:700}
+.btn{display:block;width:100%;margin-top:10px;padding:13px 24px;border:0;border-radius:999px;background:var(--amber);color:var(--ink);font:800 15px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;text-align:center}
+.btn.g{background:transparent;border:2px solid var(--tealD);color:var(--tealD)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--end);outline-offset:2px}
 .hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px;gap:8px}
 #hp{color:var(--bad);letter-spacing:2px;font-size:1.2rem}
-.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
-#bar{height:100%;width:100%;background:var(--sun)}
-.tile{background:var(--card);border:3px solid var(--blue);border-radius:6px;padding:22px 16px;margin:16px 0;text-align:center;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 7px var(--blue),inset 0 0 0 10px var(--card),inset 0 0 0 11px var(--sun)}
-#tn{display:inline-block;background:var(--blue);color:var(--bg);border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700}
-#pr{font-size:1.7rem;margin:14px 0 2px}
-#pr .b{color:var(--blue)}
-#pr small{font-size:1.1rem;font-style:italic}
-input{width:100%;font:inherit;font-size:20px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center}
-input:focus{outline:none;border-color:var(--blue)}
+.track{height:10px;background:#ffffff90;border-radius:6px;overflow:hidden}
+#bar{height:100%;width:100%;background:var(--amber)}
+.tile{background:var(--card);border:3px solid var(--teal);border-radius:24px 14px 26px 16px;padding:22px 16px;margin:16px 0;text-align:center;box-shadow:0 8px 20px rgba(20,63,62,.18)}
+#tn{display:inline-block;background:var(--teal);color:#fff;border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700}
+#pr{font-size:1.7rem;margin:14px 0 2px}#pr .b{color:var(--teal)}#pr small{font-size:1.1rem;font-style:italic}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border:2px solid var(--teal);border-radius:14px;background:#fff;color:var(--ink);text-align:center}
+input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px #f5b33566}
 .ac{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
-.ac button{min-width:40px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.btn{display:block;width:100%;background:var(--sun);color:var(--bi);border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
-.btn.g{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.btn:focus-visible,.ac button:focus-visible,.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ac button{min-width:40px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 #fb{min-height:3.2em;margin-top:10px;font-weight:600;text-align:center}
 .ok{color:var(--ok)}.no{color:var(--bad)}
-.big{font-size:3rem;color:var(--blue);margin:.1em 0;text-align:center}
-.vt{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0}
-.vt h3{margin:0 0 6px;font-size:1.25rem;color:var(--blue)}
+.big{font-size:3rem;color:var(--tealD);margin:.1em 0;text-align:center}
+.vt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0}
+.vt h3{margin:0 0 6px;font-size:1.25rem;color:var(--tealD)}
 .sc{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{padding:4px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mut);font-weight:600;font-size:.78rem;white-space:normal}
 td.p{color:var(--mut)}
-td[data-s]{cursor:pointer}td[data-s]:hover{background:var(--line)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+b.e{color:var(--end);font-weight:700}
+td[data-s]{cursor:pointer}td[data-s]:hover{background:var(--mint)}
 td.m{color:var(--bad);font-weight:700;text-decoration:underline}
 td.y{background:var(--ybg);color:var(--ytx);font-weight:700}
+@media(max-width:560px){#tns{grid-template-columns:1fr}.card{padding:18px 16px}.ttl .bic{width:40px;height:40px}.st{width:68px;font-size:11px}.stp u{width:12px}.logo{font-size:27px}}
 @media(prefers-reduced-motion:reduce){#bar{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-astro" viewBox="0 0 24 24"><circle cx="12" cy="3" r="1.6"/><path d="M12 4.6V6"/><circle cx="12" cy="14.5" r="8.5"/><circle cx="12" cy="14.5" r="5.5"/><path d="M12 6v2M12 21v2M3.5 14.5h2M18.5 14.5h2M8 18.5l8-8"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></symbol>
+<symbol id="i-regirr" viewBox="0 0 24 24"><path d="M3 8h18"/><path d="M3 16q2.25-4 4.5 0t4.5 0 4.5 0 4.5 0"/></symbol>
+<symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.5 3h5L19 21H5z"/><path d="M3.5 21h17"/><path d="M12 17.5L15.5 5.5"/><rect x="13.3" y="8" width="4" height="2.6" rx=".6" transform="rotate(16 15.3 9.3)"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M12 7v3M10.5 13.3l-4 3.3M13.5 13.3l4 3.3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="18" r="1.5"/><path d="M10 6h10M10 12h10M10 18h10"/></symbol>
+<symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+</defs></svg>
 <main class="wrap">
 
 <section id="s0">
-  <h1>Verbo em Jogo</h1>
-  <p class="sub">Pick your tenses, study four verbs, then answer. Each round has 20 questions and three lives.</p>
-  <p class="mut" style="margin-bottom:0">Which forms do you want to practise? Whether a verb is regular or irregular depends on the tense (for example, ir is regular in the imperfeito).</p>
-  <div class="seg" id="grp">
-    <button data-g="r">Regular</button><button data-g="i">Irregular, by family</button><button data-g="t" class="on">All</button>
+  <header class="hd"><div class="logo">Verbo<br>em Jogo<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C30 2 80 2 118 5" stroke="#f5b335" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stp" data-k="t"></div></header>
+  <div class="card">
+    <div class="ttl"><svg class="bic" aria-hidden="true"><use href="#i-astro"/></svg><div><h1>Que tempos verbais queres praticar?</h1><p class="sub">Choose your challenges.</p></div></div>
+    <div id="tns"></div>
+    <div class="tgc"><svg class="bic" aria-hidden="true"><use href="#i-check"/></svg><div><button id="cum" class="tg" aria-pressed="false">Verbos acumulados</button><p class="tip">Accumulate verbs: choose tenses from different levels, and also practise the verbs from the lower levels.</p></div></div>
+    <p id="best" class="tip"></p>
+    <div class="foot"><span class="tip"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Each round has 20 questions (5 per verb) and 3 lives.</span><button id="go0" class="btn" disabled>Continuar →</button></div>
   </div>
-  <div class="seg"><button id="vtg" aria-pressed="false">Include “vós”: no</button><button id="aud" class="on" aria-pressed="true">Audio: yes</button><button id="cum" aria-pressed="false">Verbs: chosen levels only</button><button id="voz" aria-pressed="false">Auto voice: no</button></div>
-  <p class="mut" style="margin:16px 0 4px"><b>1. Choose the tenses</b> (one or more). The letters show the language level.</p>
-  <div class="seg" id="lvs"><button data-lv="A1">All A1</button><button data-lv="A2">All A2</button><button data-lv="B1">All B1</button><button data-lv="B2">All B2</button></div>
-  <div class="seg" id="tns"></div>
-  <p class="mut" style="margin:16px 0 4px"><b>2. Pace</b></p>
-  <div class="seg" id="pace"><button data-p="relaxed" class="on">Relaxed</button><button data-p="normal">Normal</button><button data-p="none">No clock</button></div>
-  <p class="tip" style="margin:4px 0">Relaxed gives double the time. Normal is 15 seconds (20 for the subjunctive). No clock has no timer and no time bonus.</p>
-  <div id="chw"><p class="mut" style="margin:16px 0 4px"><b>3. Irregular verbs to practise</b> (optional: none selected = all)</p><div class="seg" id="chips"></div></div>
-  <button class="btn" id="go0" disabled>Start</button>
-  <button class="btn g" id="wr">Practise what I got wrong</button>
-  
-  
-  
-  <p id="best" class="tip"></p>
-  <p class="tip">For accents, use the buttons below the answer box.<br>Audio uses your device’s Portuguese voice. It is computer-generated and may mispronounce some forms. If in doubt, check with your teacher or textbook.</p>
+</section>
+
+<section id="s5" class="h">
+  <header class="hd"><div class="logo">Verbo<br>em Jogo<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C30 2 80 2 118 5" stroke="#f5b335" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stp" data-k="v"></div></header>
+  <div class="card">
+    <div class="ttl"><svg class="bic" aria-hidden="true"><use href="#i-regirr"/></svg><div><h1>Que verbos queres praticar?</h1><p class="sub">Whether a verb is regular or irregular depends on the tense. For example, ir is regular in the imperfeito.</p><p class="tip sm"></p></div></div>
+    <div class="cho" id="grp"><button data-g="r"><svg class="bic" aria-hidden="true"><use href="#i-check"/></svg>Regulares</button><button data-g="i"><svg class="bic" aria-hidden="true"><use href="#i-star"/></svg>Irregulares</button><button data-g="t" class="on"><svg class="bic" aria-hidden="true"><use href="#i-grid"/></svg>Todos</button></div>
+    <div id="nvw" style="display:none;margin:12px 0 4px"><p class="sub">How many verbs at a time? Each verb gets 5 questions.</p><div class="seg" id="nvs"><button data-n="2">2 verbos</button><button data-n="4" class="on">4 verbos</button><button data-n="6">6 verbos</button><button data-n="8">8 verbos</button></div></div>
+    <button id="vtg" class="tg" aria-pressed="false">Incluir a forma «vós»</button>
+    <div class="foot"><button id="b5" class="btn g">← Voltar</button><button id="n5" class="btn">Continuar →</button></div>
+  </div>
+</section>
+
+<section id="s6" class="h">
+  <header class="hd"><div class="logo">Verbo<br>em Jogo<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C30 2 80 2 118 5" stroke="#f5b335" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stp" data-k="s"></div></header>
+  <div class="card">
+    <div class="ttl"><svg class="bic" aria-hidden="true"><use href="#i-puzzle"/></svg><div><h1>Que verbos irregulares queres praticar?</h1><p class="tip sm"></p></div></div>
+    <p class="sub">Select the verbs you want to practise, or leave all unselected to practise them all.</p>
+    <p id="imt" style="display:none"></p>
+    <div id="chw" style="display:none"><div class="seg" id="chips"></div></div>
+    <div class="foot"><button id="b6" class="btn g">← Voltar</button><button id="n6" class="btn">Continuar →</button></div>
+  </div>
+</section>
+
+<section id="s7" class="h">
+  <header class="hd"><div class="logo">Verbo<br>em Jogo<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C30 2 80 2 118 5" stroke="#f5b335" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stp" data-k="j"></div></header>
+  <div class="card">
+    <div class="ttl"><svg class="bic" aria-hidden="true"><use href="#i-metro"/></svg><div><h1>Personaliza a tua experiência.</h1><p class="tip sm"></p></div></div>
+    <div class="pns">
+      <div class="pn"><h3><svg class="ic" aria-hidden="true"><use href="#i-spk"/></svg>Áudio e resposta</h3><button id="aud" class="tg on" aria-pressed="true">Áudio</button><button id="voz" class="tg" aria-pressed="false">Voz automática</button>
+        <p class="nt"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Audio uses your device’s Portuguese voice. It is computer-generated and may mispronounce some forms. If in doubt, check with your teacher or textbook.</span></p></div>
+      <div class="pn"><h3><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Ritmo de jogo</h3><div id="pace"><button data-p="relaxed" class="rw on"><span><b>Tranquilo</b> <small>double the time</small></span></button><button data-p="normal" class="rw"><span><b>Normal</b> <small>15 seconds (20 for the subjunctive)</small></span></button><button data-p="none" class="rw"><span><b>Sem tempo</b> <small>no clock and no time bonus</small></span></button></div>
+        <p class="nt"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>To type accents, use the buttons below the answer box.</span></p></div>
+    </div>
+    <div class="foot"><button id="b7" class="btn g">← Voltar</button><button id="n7" class="btn">▶ Começar a jogar</button></div>
+  </div>
 </section>
 
 <section id="s3" class="h">
-  <h1>Study first</h1>
-  <p class="sub">These are the verbs for this round. Memorise the forms, then start. Tap any form to hear it (the voice is computer-generated and may not sound perfect).</p>
+  <h1>Estuda primeiro</h1>
+  <p class="sub">These are the verbs for this round. Memorise the forms, then start. Tap any form to hear it (the voice is computer-generated and may not sound perfect). For regular verbs, the endings are shown in blue.</p>
   <p class="tip" id="sn"></p>
   <div id="ex"></div>
   <div id="tb"></div>
-  <button class="btn" id="beg">I’ve studied, start</button>
-  <button class="btn g" id="back">Back to menu</button>
+  <button class="btn" id="beg">Já estudei, começar</button>
+  <button class="btn g" id="back">Voltar ao menu</button>
 </section>
 
 <section id="s1" class="h">
@@ -110,22 +183,23 @@ td.y{background:var(--ybg);color:var(--ytx);font-weight:700}
 </section>
 
 <section id="s2" class="h">
-  <h1>Round over</h1>
+  <h1>Fim da ronda</h1>
   <div class="big" id="fs"></div>
   <p id="fd" class="mut" style="text-align:center"></p>
-  <button class="btn" id="same">Play again with the same verbs</button>
-  <button class="btn g" id="newv">New verbs at this level</button>
-  <button class="btn g" id="menu">Back to menu</button>
+  <button class="btn" id="wr2">Praticar o que errei</button>
+  <button class="btn g" id="same">Jogar outra vez com os mesmos verbos</button>
+  <button class="btn g" id="newv">Novos verbos</button>
+  <button class="btn g" id="menu">Voltar ao menu</button>
   <div id="fe" style="margin-top:18px"></div>
 </section>
 
 <section id="s4" class="h">
-  <h1>Paused</h1>
+  <h1>Em pausa</h1>
   <p class="sub">The clock is stopped. Take your time.</p>
-  <button class="btn" id="rs">Resume</button>
-  <button class="btn g" id="rv">Show the verb tables</button>
-  <button class="btn g" id="fn">End the round and see the review</button>
-  <button class="btn g" id="sx">Leave the round (back to menu)</button>
+  <button class="btn" id="rs">Continuar</button>
+  <button class="btn g" id="rv">Ver as tabelas dos verbos</button>
+  <button class="btn g" id="fn">Terminar a ronda e ver o resumo</button>
+  <button class="btn g" id="sx">Sair da ronda (voltar ao menu)</button>
   <div id="pt" style="margin-top:18px"></div>
 </section>
 
@@ -137,7 +211,7 @@ const TL={pres:"Presente (present)",perf:"Pretérito perfeito (simple past)",imp
 const TS={pres:"Presente",perf:"Pret. perfeito",imp:"Pret. imperfeito",imv:"Imperativo",fut:"Futuro",cond:"Condicional",inf:"Inf. pessoal",cpres:"Pres. conj.",cimp:"Imperf. conj.",cfut:"Fut. conj."};
 const PF={inf:"para",cpres:"que",cimp:"se",cfut:"quando"};
 const LV={A1:{t:["pres","imv"],s:15},A2:{t:["perf","imp"],s:15},B1:{t:["fut","cond","inf"],s:15},B2:{t:["cpres","cimp","cfut"],s:20}};
-const Q=20;
+let Q=20,NV=4;
 const E={pres:{ar:"o as a amos ais am",er:"o es e emos eis em",ir:"o es e imos is em"},
 perf:{ar:"ei aste ou ámos astes aram",er:"i este eu emos estes eram",ir:"i iste iu imos istes iram"},
 imp:{ar:"ava avas ava ávamos áveis avam",er:"ia ias ia íamos íeis iam",ir:"ia ias ia íamos íeis iam"},
@@ -186,6 +260,8 @@ function get(v,t){
   }
   {const r=sp(E[t][k]).map(e=>jn(s,e,k));if(t=="pres"){if(P1[v])r[0]=P1[v];if(UZ.includes(v))r[2]=s}return r}
 }
+const IMS2={haver:t=>t=="pres"?[2]:[2,5],acontecer:()=>[2,5]},get0=get;
+get=(v,t)=>{const r=get0(v,t),m=IMS2[v];return m?r.map((x,i)=>m(t).includes(i)?x:null):r};
 const sp=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const bar=$("#bar"),inp=$("#in");
@@ -209,7 +285,7 @@ const EXE={pres:"Used for actions happening now, habits and general facts. Ex.: 
 const FN_EN=["Family 1: ser and ir have identical forms in the pretérito perfeito (fui, foste, foi…), and estar and ter follow the same mould (estive/tive, esteve/teve, estiveram/tiveram).","Family 2: irregular stem in the pretérito perfeito (fiz, disse, trouxe, pude, quis) and in the 1st person of the present (faço, digo, trago, posso, quero). In the future and conditional, fazer, dizer and trazer are irregular (farei, direi, trarei).","Family 3: short forms with accents (vê, vem, dá; veem, vêm, dão). Ver and vir rhyme (vemos/vimos, via/vinha)."];
 const LVP=l=>{const ks=Object.keys(VL),b=CUM?ks.slice(0,ks.indexOf(l)+1).flatMap(k=>VL[k]):VL[l].concat(VL.A1.filter(v=>LV.A1.t.some(t=>irr(v,t))));return b.filter((v,i)=>b.indexOf(v)==i)};
 const EX={pres:"Fala de ações que acontecem agora, de hábitos e de factos gerais. Ex.: Eu estudo português todos os dias.",imv:"Serve para dar ordens, instruções e conselhos e para fazer pedidos. Aqui é só o afirmativo. Ex.: Fala mais devagar, por favor.",perf:"Fala de ações terminadas no passado. Ex.: Ontem comi peixe ao almoço.",imp:"Descreve hábitos e situações do passado, ou ações em curso quando outra aconteceu. Ex.: Quando era criança, brincava na rua.",fut:"Fala do que vai acontecer mais tarde e faz previsões. Ex.: Amanhã chegarei cedo.",cond:"Usa-se para hipóteses, pedidos educados e sugestões. Ex.: Gostaria de um café.",inf:"É o infinitivo com pessoa. Usa-se quando o sujeito é diferente ou para realçar quem faz a ação. Ex.: É importante estudarmos todos os dias.",cpres:"Exprime desejo, dúvida, opinião ou ordem, normalmente depois de «que». Ex.: Espero que tu venhas à festa.",cimp:"Exprime hipóteses pouco prováveis ou irreais e desejos no passado. Ex.: Se eu tivesse tempo, viajava mais.",cfut:"Fala de ações futuras possíveis, depois de «quando», «se» ou «enquanto». Ex.: Quando chegares, telefona-me."};
-const IMS={haver:[2],acontecer:[2,5]};
+const IMS={};
 const P1={dormir:"durmo",preferir:"prefiro",sentir:"sinto",vestir:"visto",sugerir:"sugiro",referir:"refiro",refletir:"reflito",ouvir:"ouço"};
 const UZ=["conduzir","reduzir"],UIR=["concluir","contribuir","diminuir"];
 Object.keys(P1).concat(UZ,UIR).forEach(v=>{I[v]=I[v]||{}});
@@ -236,16 +312,26 @@ const kf=x=>x.v+"|"+x.t+"|"+x.i;
 const forms=(v,t)=>get(v,t).map((a,i)=>a&&(V||i!=4)?i:-1).filter(i=>i>=0);
 const vdone=(v,l,f)=>cfg.t.filter(t=>ing(v,t)).every(t=>forms(v,t).every(i=>(f[v+"|"+t+"|"+i]||0)>=2));
 function cand(vv){let a=pool.filter(x=>x.v==vv);if(I[vv]){const n=a.filter(x=>(F[kf(x)]||0)<2),u=n.filter(x=>!sn[kf(x)]);a=u.length?u:n.length?n:a}return a}
-function show(id){["s0","s1","s2","s3","s4"].forEach(x=>$("#"+x).classList.toggle("h",x!=id))}
+function show(id){["s0","s1","s2","s3","s4","s5","s6","s7"].forEach(x=>$("#"+x).classList.toggle("h",x!=id));steps()}
+function steps(){const keys=G=="i"?["t","v","s","j"]:["t","v","j"],nm={t:"Tempos verbais",v:"Tipo de verbos",s:"Seleção",j:"Jogo"};document.querySelectorAll(".stp").forEach(e=>{const k=e.dataset.k;e.innerHTML=keys.map((x,i)=>"<span class='st"+(x==k?" on":"")+(keys.indexOf(k)>i?" done":"")+"'><b>"+(i+1)+"</b><em>"+nm[x]+"</em></span>").join("<u></u>")})}
 function menu(){voiceStop();
   $("#best").textContent="";
   show("s0");
 }
-function tbl(ts,m){
+function hlf(v,t,f){
+  if(!f||irr(v,t))return f;
+  const E=s=>"<b class='e'>"+s+"</b>",pr=(b,n=0)=>{const base=(t=="fut"||t=="cond"||t=="inf")?b:b.slice(0,-2);while(n<base.length&&n<f.length&&f[n]==base[n])n++;return f.slice(0,n)+(n<f.length?E(f.slice(n)):"")};
+  if(v.endsWith("-se")){
+    const b=v.slice(0,-3),i=f.indexOf(" ");
+    return i>0?E(f.slice(0,i))+" "+hlf(b,t,f.slice(i+1)):pr(b);
+  }
+  return pr(v);
+}
+function tbl(ts,m,hl){
   return vs.map(v=>{
     const tt=vt[v]||ts,cols=tt.map(t=>get(v,t));
     return '<div class="vt" lang="pt-PT"><h3>'+v+'</h3><div class="sc"><table><thead><tr><th></th>'+tt.map(t=>"<th>"+TS[t]+"</th>").join("")+"</tr></thead><tbody>"+
-      P.map((p,i)=>(i==4&&!V)?"":"<tr><td class='p'>"+p+"</td>"+cols.map((c,j)=>"<td"+(m&&m[v+"|"+tt[j]+"|"+i]?" class='m'":m&&ax[v+"|"+tt[j]+"|"+i]?" class='y'":"")+(c[i]?" data-s=\""+c[i]+"\"":"")+">"+(c[i]||"–")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div>";
+      P.map((p,i)=>(i==4&&!V)?"":"<tr><td class='p'>"+p+"</td>"+cols.map((c,j)=>"<td"+(m&&m[v+"|"+tt[j]+"|"+i]?" class='m'":m&&ax[v+"|"+tt[j]+"|"+i]?" class='y'":"")+(c[i]?" data-s=\""+c[i]+"\"":"")+">"+(c[i]?(hl?hlf(v,tt[j],c[i]):c[i]):"–")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div></div>";
   }).join("");
 }
 function study_old(l){
@@ -253,9 +339,9 @@ function study_old(l){
   const all=LVP(l).filter(v=>LV[l].t.some(t=>ing(v,t))),mm=gm(l);
   if(!all.length){$("#best").textContent="At this level there are no "+(G=="i"?"irregular":"regular")+" forms in the chosen verbs. Try “All” or the cumulative verb lists.";show("s0");return}F=gf(l);let nt="",fi=-1,dn=v=>I[v]?vdone(v,l,F):mm.includes(v),src=all.filter(v=>!dn(v));
   if(!src.length){src=all;sm(l,mm.filter(v=>!all.includes(v)));all.forEach(v=>{if(I[v])LV[l].t.forEach(t=>get(v,t).forEach((a,i)=>delete F[v+"|"+t+"|"+i]))});sf(l,F);dn=v=>false;nt="You have mastered every verb in this group, so the list has started again. "}
-  let fm=null;if(G=="i"){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=fs[0];fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
+  let fm=null;if(G=="i"){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=famPick(fs);fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
   vs=(G=="i"?fm:src.slice().sort(()=>Math.random()-.5)).slice(0,4);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
-  $("#sn").textContent=nt+"Verbs already mastered in this group: "+all.filter(dn).length+" of "+all.length+".";$("#ex").innerHTML="<div class='vt'><h3>What each tense is for</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";$("#tb").innerHTML=tbl(cfg.t);
+  $("#sn").textContent=nt+"Verbs already mastered in this group: "+all.filter(dn).length+" of "+all.length+".";$("#ex").innerHTML="<div class='vt'><h3>Para que serve cada tempo</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";$("#tb").innerHTML=tbl(cfg.t);
   show("s3");window.scrollTo(0,0);
 }
 function begin(){
@@ -314,16 +400,16 @@ function end(){
   $("#fs").textContent=score+" points";
   const acc=asked?Math.round(right/asked*100):0,n=Object.keys(miss).length;
   $("#fd").textContent=right+" of "+asked+" correct ("+acc+"%). "+(score>=best&&score>0?"New record!":"Record for this selection: "+best+".")+(nm.length?" Verbs mastered this round: "+nm.join(", ")+".":"");
-  $("#fe").innerHTML="<p><b>Review the verbs</b>"+(n?". Underlined in red: the forms you missed":"")+(Object.keys(ax).length?(n?"; in yellow: the ones you got right without the accent":". In yellow: the forms you got right without the accent"):"")+".</p>"+tbl(cfg.t,miss);
-  voiceStop();show("s2");window.scrollTo(0,0);
+  $("#fe").innerHTML="<p><b>Revê os verbos</b>"+(n?". Underlined in red: the forms you missed":"")+(Object.keys(ax).length?(n?"; in yellow: the ones you got right without the accent":". In yellow: the forms you got right without the accent"):"")+".</p>"+tbl(cfg.t,miss);
+  $("#newv").textContent=(!WR&&G=="i"&&PICK.size>0)?"Escolher outros verbos":"Novos verbos";$("#wr2").style.display=Object.keys(F).some(k=>F[k]===-1)?"":"none";voiceStop();show("s2");window.scrollTo(0,0);
 }
 document.querySelectorAll("#grp button").forEach(b=>b.onclick=()=>{
-  G=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x==b));buildChips();
+  G=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x==b));$("#nvw").style.display=G=="r"?"":"none";buildChips();
 });
 document.querySelectorAll(".lvb").forEach(b=>b.onclick=()=>study(b.dataset.l));
 $("#beg").onclick=begin;$("#same").onclick=begin;
-$("#vtg").onclick=e=>{V=!V;e.target.classList.toggle("on",V);e.target.setAttribute("aria-pressed",V);e.target.textContent="Include “vós”: "+(V?"yes":"no")};
-$("#back").onclick=menu;$("#menu").onclick=menu;$("#newv").onclick=()=>study(WR);
+$("#vtg").onclick=e=>{V=!V;e.target.classList.toggle("on",V);e.target.setAttribute("aria-pressed",V);e.target.textContent="Incluir a forma «vós»"};
+$("#back").onclick=menu;$("#menu").onclick=menu;$("#newv").onclick=()=>{if(!WR&&G=="i"&&PICK.size){buildChips();sm5();go("s6")}else study(WR)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,AV=false;
 const vp=s=>s.toLowerCase().trim().replace(/^((que|se|quando|para)\s+)?(eu|tu|ele|ela|você|nós|vós|eles|elas|vocês)\s+/,""),vn=s=>sp(vp(s)).replace(/[\s-]/g,"");
 function mic(){
@@ -339,11 +425,11 @@ function mic(){
 }
 function am(){if(locked)return;if(window.speechSynthesis&&speechSynthesis.speaking)setTimeout(am,300);else mic()}
 $("#mic").onclick=mic;
-$("#voz").onclick=e=>{AV=!AV;e.target.classList.toggle("on",AV);e.target.setAttribute("aria-pressed",AV);e.target.textContent="Auto voice: "+(AV?"yes":"no")};
+$("#voz").onclick=e=>{AV=!AV;e.target.classList.toggle("on",AV);e.target.setAttribute("aria-pressed",AV);e.target.textContent="Voz automática"};
 if(!SR){$("#mic").style.display="none";const vz=$("#voz");vz.disabled=true;vz.textContent="Voice not available in this browser"}
-$("#cum").onclick=e=>{CUM=!CUM;e.target.classList.toggle("on",CUM);e.target.setAttribute("aria-pressed",CUM);e.target.textContent="Verbs: "+(CUM?"cumulative":"chosen levels only");buildChips()};
+$("#cum").onclick=e=>{CUM=!CUM;e.target.classList.toggle("on",CUM);e.target.setAttribute("aria-pressed",CUM);e.target.textContent="Verbos acumulados";if(!CUM&&SEL.length){const mx=SEL.map(x=>TLV[x]).sort().pop();SEL=SEL.filter(x=>TLV[x]==mx)}refreshSel()};
 let AU=true,VO=null;
-function pv(){const a=window.speechSynthesis?speechSynthesis.getVoices():[];VO=a.find(x=>x.lang.replace("_","-")=="pt-PT")||null;const b=$("#aud");b.classList.toggle("on",AU&&!!VO);b.setAttribute("aria-pressed",AU&&!!VO);b.textContent=VO?"Audio: "+(AU?"yes":"no"):"Audio unavailable (no pt-PT voice)"}
+function pv(){const a=window.speechSynthesis?speechSynthesis.getVoices():[];VO=a.find(x=>x.lang.replace("_","-")=="pt-PT")||null;const b=$("#aud");b.classList.toggle("on",AU&&!!VO);b.setAttribute("aria-pressed",AU&&!!VO);b.textContent=VO?"Áudio":"Audio unavailable (no pt-PT voice)"}
 function say(t){if(AU)speak(t)}
 function speak(t){if(!VO)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=VO;u.lang="pt-PT";u.rate=.9;quietUntil=Date.now()+3000;u.onend=()=>{quietUntil=Date.now()+800};speechSynthesis.speak(u)}catch(e){}}
 $("#aud").onclick=()=>{if(!VO)return;AU=!AU;pv()};
@@ -379,7 +465,7 @@ function resume(){
   if(wasV)voiceStart();
 }
 $("#pz").onclick=pause;$("#rs").onclick=resume;
-$("#rv").onclick=()=>{$("#pt").innerHTML=tbl(cfg.t)};
+$("#rv").onclick=()=>{$("#pt").innerHTML=tbl(cfg.t,null,true)};
 $("#fn").onclick=()=>{paused=false;pend=false;clearTimeout(tm);clearTimeout(advT);end()};
 $("#sx").onclick=()=>{paused=false;pend=false;clearTimeout(tm);clearTimeout(advT);menu()};
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#s1").classList.contains("h"))pause()});
@@ -394,53 +480,76 @@ function fz(h,c){
   return all.every(k=>k==ck||lev(hk,k)>d);
 }
 const TORD=["pres","imv","perf","imp","fut","cond","inf","cpres","cimp","cfut"],TLV={pres:"A1",imv:"A1",perf:"A2",imp:"A2",fut:"B1",cond:"B1",inf:"B1",cpres:"B2",cimp:"B2",cfut:"B2"};
-let SEL=["pres"],PACE="relaxed",PICK=new Set(),WR=false,lockedAt=0;
+let SEL=["pres"],PACE="relaxed",PICK=new Set(),WR=false,lockedAt=0,IMODE="pick",WRF=false;
 const MU=()=>({relaxed:2,normal:1,none:0})[PACE];
 function poolVerbs(){const ls=[...new Set(SEL.map(t=>TLV[t]))],ks=Object.keys(VL),L=CUM?ks.slice(0,Math.max(...ls.map(l=>ks.indexOf(l)))+1):ls,b=L.flatMap(l=>VL[l]).concat(VL.A1.filter(v=>LV.A1.t.some(t=>irr(v,t))));return b.filter((v,i)=>b.indexOf(v)==i)}
 function setCfg(){const ts=TORD.filter(t=>SEL.includes(t));cfg={t:ts,s:Math.max(...ts.map(t=>LV[TLV[t]].s))};lk=ts.join("+")}
 function buildChips(){
-  $("#chw").style.display=G=="r"?"none":"";
+  $("#chw").style.display=IMODE=="pick"?"":"none";
   const c=$("#chips"),vs2=poolVerbs().filter(v=>SEL.some(t=>irr(v,t)));c.innerHTML="";
   Array.from(PICK).forEach(v=>{if(!vs2.includes(v))PICK.delete(v)});
   vs2.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.className=PICK.has(v)?"on":"";b.onclick=()=>{PICK.has(v)?PICK.delete(v):PICK.add(v);b.classList.toggle("on",PICK.has(v))};c.appendChild(b)});
 }
 function refreshSel(){
-  document.querySelectorAll("#tns button").forEach(b=>b.classList.toggle("on",SEL.includes(b.dataset.t)));
-  document.querySelectorAll("#lvs button").forEach(b=>b.classList.toggle("on",TORD.filter(t=>TLV[t]==b.dataset.lv).every(t=>SEL.includes(t))));
+  document.querySelectorAll("#tns button").forEach(b=>b.classList.toggle("on",b.dataset.t?SEL.includes(b.dataset.t):TORD.filter(t=>TLV[t]==b.dataset.lv).every(t=>SEL.includes(t))));
   $("#go0").disabled=!SEL.length;buildChips();
 }
 function study(w){
-  WR=!!w;F=gf();$("#best").textContent="";
+  WR=!!w;F=gf();$("#best").textContent="";Q=(!w&&G=="r")?NV*5:20;
   let nt="",fi=-1,fm=null,dn,all,src;
   if(w){
     const bad={};Object.keys(F).forEach(k=>{if(F[k]===-1){const p=k.split("|");(bad[p[0]]=bad[p[0]]||new Set()).add(p[1])}});
     const bv=Object.keys(bad);
     if(!bv.length){$("#best").textContent="No mistakes to practise yet. Play a few rounds first.";show("s0");return}
-    vs=bv.sort(()=>Math.random()-.5).slice(0,4);vt={};vs.forEach(v=>vt[v]=TORD.filter(t=>bad[v].has(t)));
+    vs=pickV(bv,4);vt={};vs.forEach(v=>vt[v]=TORD.filter(t=>bad[v].has(t)));
     const ts=TORD.filter(t=>vs.some(v=>vt[v].includes(t)));
     cfg={t:ts,s:Math.max(...ts.map(t=>LV[TLV[t]].s))};lk="wrong";all=bv;dn=v=>false;
     nt="Practice round: only the forms you got wrong before. ";
   }else{
-    setCfg();const mm=gm(lk),a0=poolVerbs().filter(v=>cfg.t.some(t=>ing(v,t)));
-    all=PICK.size&&G!="r"?a0.filter(v=>PICK.has(v)):a0;
+    setCfg();const mm=gm(lk),a0=poolVerbs().filter(v=>cfg.t.some(t=>ing(v,t)&&forms(v,t).length));
+    all=G=="i"&&IMODE=="pick"&&PICK.size?a0.filter(v=>PICK.has(v)):a0;
     if(!all.length){$("#best").textContent="With this selection there are no "+(G=="i"?"irregular ":G=="r"?"regular ":"")+"forms to practise. Try “All”, other tenses, or cumulative verbs.";show("s0");return}
     dn=v=>I[v]?vdone(v,lk,F):mm.includes(v);src=all.filter(v=>!dn(v));
     if(!src.length){src=all;sm(lk,mm.filter(v=>!all.includes(v)));all.forEach(v=>{if(I[v])cfg.t.forEach(t=>get(v,t).forEach((a,i)=>delete F[v+"|"+t+"|"+i]))});sf(null,F);dn=v=>false;nt="You have mastered every verb in this selection, so the list has started again. "}
-    if(G=="i"&&!PICK.size){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=fs[0];fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
-    vs=(fm||src.slice().sort(()=>Math.random()-.5)).slice(0,4);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
+    if(0){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=famPick(fs);fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
+    vs=pickV(fm||src,G=="r"?NV:4);markV(vs);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
   }
   $("#sn").textContent=nt+(w?"":"Verbs already mastered in this selection: "+all.filter(dn).length+" of "+all.length+".");
-  $("#ex").innerHTML="<div class='vt'><h3>What each tense is for</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";
-  $("#tb").innerHTML=tbl(cfg.t);show("s3");window.scrollTo(0,0);
+  $("#ex").innerHTML="<div class='vt'><h3>Para que serve cada tempo</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";
+  $("#tb").innerHTML=tbl(cfg.t,null,true);show("s3");window.scrollTo(0,0);
 }
-TORD.forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.t=t;b.textContent=TS[t]+" · "+TLV[t];b.title=TL[t];b.onclick=()=>{SEL=SEL.includes(t)?SEL.filter(x=>x!=t):SEL.concat(t);refreshSel()};$("#tns").appendChild(b)});
+const TP={pres:"Presente",imv:"Imperativo",perf:"Pretérito perfeito",imp:"Pretérito imperfeito",fut:"Futuro",cond:"Condicional",inf:"Infinitivo pessoal",cpres:"Presente do conjuntivo",cimp:"Imperfeito do conjuntivo",cfut:"Futuro do conjuntivo"};
+["A1","A2","B1","B2"].forEach(l=>{const c=document.createElement("div");c.className="lvc";c.innerHTML="<h3>Nível "+l+"</h3>";
+  TORD.filter(t=>TLV[t]==l).forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.t=t;b.className="opt";b.textContent=TP[t];b.title=TL[t];b.onclick=()=>{SEL=SEL.includes(t)?SEL.filter(x=>x!=t):(CUM?SEL:SEL.filter(x=>TLV[x]==TLV[t])).concat(t);refreshSel()};c.appendChild(b)});
+  const a=document.createElement("button");a.type="button";a.dataset.lv=l;a.className="opt";a.textContent="Todos os tempos "+l;a.onclick=()=>{const ts=TORD.filter(t=>TLV[t]==l),all=ts.every(t=>SEL.includes(t));SEL=all?SEL.filter(t=>!ts.includes(t)):(CUM?Array.from(new Set(SEL.concat(ts))):ts.slice());refreshSel()};c.appendChild(a);$("#tns").appendChild(c)});
 document.querySelectorAll("#lvs button").forEach(b=>b.onclick=()=>{const ts=TORD.filter(t=>TLV[t]==b.dataset.lv),all=ts.every(t=>SEL.includes(t));SEL=all?SEL.filter(t=>!ts.includes(t)):Array.from(new Set(SEL.concat(ts)));refreshSel()});
 document.querySelectorAll("#pace button").forEach(b=>b.onclick=()=>{PACE=b.dataset.p;document.querySelectorAll("#pace button").forEach(x=>x.classList.toggle("on",x==b))});
-$("#go0").onclick=()=>study(false);$("#wr").onclick=()=>study(true);
+function sm5(){const t=TORD.filter(x=>SEL.includes(x)).map(x=>TS[x]+" ("+TLV[x]+")").join(", ");document.querySelectorAll(".sm").forEach(e=>e.textContent=WRF?"Practice round: only the forms you got wrong":"Tenses: "+t+(G=="r"?" · Regular verbs ("+NV+" at a time)":G=="i"?" · Irregular verbs":" · All verbs"))}
+const go=id=>{show(id);window.scrollTo(0,0)};
+let Gsave="";
+function fixG(){const ir=poolVerbs().some(v=>SEL.some(t=>irr(v,t)));
+  if(!ir){if(!Gsave)Gsave=G;G="r"}else if(Gsave){G=Gsave;Gsave=""}
+  document.querySelectorAll("#grp button").forEach(b=>{b.style.display=(b.dataset.g=="r"||ir)?"":"none";b.classList.toggle("on",b.dataset.g==G)});
+  $("#nvw").style.display=G=="r"?"":"none"}
+$("#go0").onclick=()=>{WRF=false;fixG();sm5();go("s5")};
+$("#wr2").onclick=()=>study(true);
+$("#b5").onclick=()=>go("s0");
+$("#n5").onclick=()=>{sm5();if(G=="i"){buildChips();go("s6")}else go("s7")};
+$("#b6").onclick=()=>go("s5");
+$("#n6").onclick=()=>{sm5();go("s7")};
+$("#b7").onclick=()=>go(WRF?"s0":G=="i"?"s6":"s5");
+$("#n7").onclick=()=>study(WRF);
+document.querySelectorAll("#imode button").forEach(b=>b.onclick=()=>{IMODE=b.dataset.m;document.querySelectorAll("#imode button").forEach(x=>x.classList.toggle("on",x==b));$("#imt").style.display=IMODE=="pick"?"none":"";buildChips()});
 $("#fb").onclick=e=>{if(e.target.id=="hr"){speak(cur.a);return}if(locked&&!paused&&!$("#s1").classList.contains("h")&&Date.now()-lockedAt>400){clearTimeout(advT);adv()}};
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&locked&&!paused&&!$("#s1").classList.contains("h")&&Date.now()-lockedAt>400){clearTimeout(advT);adv()}});
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("td[data-s]");if(c)speak(c.dataset.s)});
 refreshSel();
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function gl(){try{return JSON.parse(localStorage.getItem("vj-lastv"))||{}}catch(e){return {}}}
+function markV(a){const L=gl(),n=(L._n||0)+1;a.forEach(v=>{L[v]=n});L._n=n;try{localStorage.setItem("vj-lastv",JSON.stringify(L))}catch(e){}}
+function pickV(a,n){const L=gl();return shuf(a.slice()).sort((x,y)=>(L[x]||0)-(L[y]||0)).slice(0,n)}
+function famPick(fs){const L=gl(),sc=a=>a.reduce((s,v)=>s+(L[v]||0),0)/a.length;return fs.slice().sort((a,b)=>sc(a)-sc(b))[0]}
+document.querySelectorAll("#nvs button").forEach(b=>b.onclick=()=>{NV=+b.dataset.n;document.querySelectorAll("#nvs button").forEach(x=>x.classList.toggle("on",x==b))});
 $("#go").onclick=()=>fin(inp.value);
 inp.addEventListener("keydown",e=>{if(e.key=="Enter")fin(inp.value)});
 "á à â ã é ê í ó ô õ ú ç".split(" ").forEach(c=>{
