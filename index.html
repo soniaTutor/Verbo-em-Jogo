@@ -250,7 +250,7 @@ function get(v,t){
   if(t=="cimp"||t=="cfut"){
     const b=get(v,"perf")[5].slice(0,-3);
     if(t=="cfut")return ["r","res","r","rmos","rdes","rem"].map(e=>b+e);
-    const a=b.slice(0,-1)+({a:"á",e:k=="er"&&!I[v]?"ê":"é",i:"í",o:"ô"})[b.slice(-1)];
+    const a=b.slice(0,-1)+({a:"á",e:k=="er"&&(!I[v]||v=="ler")?"ê":"é",i:"í",o:"ô"})[b.slice(-1)];
     return [b+"sse",b+"sses",b+"sse",a+"ssemos",a+"sseis",b+"ssem"];
   }
   if(t=="imv"){
