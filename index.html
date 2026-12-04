@@ -310,7 +310,23 @@ const irr=(v,t)=>{const b=v.endsWith("-se")?v.slice(0,-3):v;return get(b,t).some
 const ing=(v,t)=>G=="i"?irr(v,t):G=="r"?!irr(v,t):true;
 const kf=x=>x.v+"|"+x.t+"|"+x.i;
 const forms=(v,t)=>get(v,t).map((a,i)=>a&&(V||i!=4)?i:-1).filter(i=>i>=0);
-const vdone=(v,l,f)=>cfg.t.filter(t=>ing(v,t)).every(t=>forms(v,t).every(i=>(f[v+"|"+t+"|"+i]||0)>=2));
+const MAST=3;
+const vdone=(v,l,f)=>cfg.t.filter(t=>ing(v,t)).every(t=>forms(v,t).every(i=>(f[v+"|"+t+"|"+i]||0)>=MAST));
+let hist=[],fc={},W={};
+function gw(){try{return JSON.parse(localStorage.getItem("vj-wx"))||{}}catch(e){return {}}}
+function sw(){try{localStorage.setItem("vj-wx",JSON.stringify(W))}catch(e){}}
+function ld(){F=gf();W=gw();let ch=0;Object.keys(F).forEach(k=>{if(F[k]===-1){W[k]=1;F[k]=0;ch=1}});if(ch){sw();sf(null,F)}}
+function pickQ(){
+  const n=pool.length,ws=[...new Set([Math.min(10,n-3),5,2,1].filter(w=>w>=1&&w<=n-1))];if(!ws.length)ws.push(0);
+  const pend=rq.map(q=>kf(q.c));
+  for(const cap of [2,3,99])for(const w of ws){
+    const rc=w?hist.slice(-w):[],el=pool.filter(x=>(fc[kf(x)]||0)<cap&&!rc.includes(kf(x))&&!pend.includes(kf(x)));
+    if(!el.length)continue;
+    const vl=[...new Set(el.map(x=>x.v))],m=Math.min(...vl.map(v=>cnt[v]||0)),vv=rnd(vl.filter(v=>(cnt[v]||0)==m)),it=el.filter(x=>x.v==vv),wt=it.map(x=>MAST+1-Math.min(MAST,Math.max(0,F[kf(x)]||0))),tot=wt.reduce((a,b)=>a+b,0);
+    let r=Math.random()*tot,k=0;while(k<it.length-1&&(r-=wt[k])>=0)k++;
+    return it[k]}
+  const e2=pool.filter(x=>kf(x)!=hist[hist.length-1]);return rnd(e2.length?e2:pool)}
+
 function cand(vv){let a=pool.filter(x=>x.v==vv);if(I[vv]){const n=a.filter(x=>(F[kf(x)]||0)<2),u=n.filter(x=>!sn[kf(x)]);a=u.length?u:n.length?n:a}return a}
 function show(id){["s0","s1","s2","s3","s4","s5","s6","s7"].forEach(x=>$("#"+x).classList.toggle("h",x!=id));steps()}
 function steps(){const keys=G=="i"?["t","v","s","j"]:["t","v","j"],nm={t:"Tempos verbais",v:"Tipo de verbos",s:"Seleção",j:"Jogo"};document.querySelectorAll(".stp").forEach(e=>{const k=e.dataset.k;e.innerHTML=keys.map((x,i)=>"<span class='st"+(x==k?" on":"")+(keys.indexOf(k)>i?" done":"")+"'><b>"+(i+1)+"</b><em>"+nm[x]+"</em></span>").join("<u></u>")})}
@@ -347,7 +363,7 @@ function study_old(l){
 function begin(){
   pool=[];
   vs.forEach(v=>vt[v].forEach(t=>get(v,t).forEach((a,i)=>{if(a&&(V||i!=4)&&(!IMS[v]||IMS[v].includes(i)))pool.push({v,t,i,a})})));
-  lives=3;score=0;streak=0;asked=0;right=0;miss={};last="";cnt={};ev={};sn={};ax={};F=gf();if(WR)pool=pool.filter(x=>F[kf(x)]===-1);if(!pool.length){$("#best").textContent="Nothing to practise with this selection.";show("s0");return}rq=pool.filter(x=>F[kf(x)]===-1).slice(0,4).map(c=>({c,d:0}));
+  lives=3;score=0;streak=0;asked=0;right=0;miss={};last="";cnt={};ev={};sn={};ax={};hist=[];fc={};ld();if(WR)pool=pool.filter(x=>W[kf(x)]);if(!pool.length){$("#best").textContent="Nothing to practise with this selection.";show("s0");return}rq=shuf(pool.filter(x=>W[kf(x)])).slice(0,4).map((c,i)=>({c,d:2+i*4}));
   paused=false;pend=false;clearTimeout(advT);show("s1");hud();next();if(AV&&SR)voiceStart();
 }
 function hud(){
@@ -357,9 +373,9 @@ function hud(){
 }
 function next(){
   let c;
-  const ri=rq.findIndex(x=>x.d<=asked),m=Math.min(...vs.map(v=>cnt[v]||0)),vv=rnd(vs.filter(v=>(cnt[v]||0)==m)),pv=cand(vv);
-  if(ri>=0)c=rq.splice(ri,1)[0].c;else do{c=rnd(pv)}while(pv.length>1&&c.v+c.t+c.i==last);
-  cnt[c.v]=(cnt[c.v]||0)+1;
+  const ri=rq.findIndex(x=>x.d<=asked);
+  if(ri>=0)c=rq.splice(ri,1)[0].c;else c=pickQ();
+  cnt[c.v]=(cnt[c.v]||0)+1;hist.push(kf(c));if(!c.r)fc[kf(c)]=(fc[kf(c)]||0)+1;
   last=c.v+c.t+c.i;cur=c;locked=false;
   $("#qn").textContent=(asked+1)+"/"+Q;
   $("#tn").textContent=TL[c.t];
@@ -381,17 +397,17 @@ function fin(a,alts){
   if(g==c){ok=true;msg="Correct!"}else if(alts&&(alts.some(x=>vn(x)==vn(c))||fz(alts[0],c))){ok=true;msg="Correct!"+(SH&&vn(alts[0])!=vn(c)?"<br><small>The recogniser wrote “"+String(alts[0]).replace(/</g,"&lt;")+"”, but the sound matched.</small>":"")}
   else if(g&&sp(g)==sp(c)&&!cfg.t.some(t=>get(cur.v,t).includes(g))){ok=true;ax[kf(cur)]=1;msg="Correct!"}
   if(ok){
-    right++;streak++;say(cur.a);const kk=kf(cur);if(!cur.r&&!sn[kk])F[kk]=Math.max(0,F[kk]||0)+1;
+    right++;streak++;say(cur.a);const kk=kf(cur);if(!cur.r&&!sn[kk]){F[kk]=Math.max(0,F[kk]||0)+1;delete W[kk]}
     const rem=Math.max(0,(dl-Date.now())/1000);
     score+=10+(MU()?Math.round(10*rem/(cfg.s*MU())):0)+Math.min(streak,5)*2;
     if(streak%5==0)msg+=" "+streak+" in a row!";
   }else{
-    lives--;streak=0;say(cur.a);miss[cur.v+"|"+cur.t+"|"+cur.i]=1;ev[cur.v]=1;if(!cur.r)F[kf(cur)]=-1;if(!cur.r)rq.push({c:{v:cur.v,t:cur.t,i:cur.i,a:cur.a,r:1},d:asked+3});
+    lives--;streak=0;say(cur.a);miss[cur.v+"|"+cur.t+"|"+cur.i]=1;ev[cur.v]=1;if(!cur.r&&!sn[kf(cur)]){F[kf(cur)]=Math.max(0,(F[kf(cur)]||0)-1);W[kf(cur)]=1}if(!cur.r)rq.push({c:{v:cur.v,t:cur.t,i:cur.i,a:cur.a,r:1},d:asked+3});
     msg=(a===null?"Time’s up. ":"Not quite. ")+"It was <b>"+c+"</b>"+(alts?(SH?"<br><small>The speech recogniser heard: “"+String(a).replace(/</g,"&lt;")+"”.</small>":"<br><small>Voice recognition is not perfect: if you said it correctly, the microphone may have misheard you.</small>"):"");
   }
   if(cur.t=="perf"&&cur.i==3&&cur.v.endsWith("ar")&&!I[cur.v])
     msg+="<br><small>In European Portuguese, the pretérito takes an accent (falámos) and the present does not (falamos).</small>";
-  if(!ok)msg+=(VO?"<br><button class='btn g' id='hr' style='width:auto;padding:6px 14px'>🔊 Hear again</button>":"")+"<br><small>Press Enter or tap here to continue. The voice is computer-generated and may not sound perfect.</small>";$("#fb").innerHTML=msg;$("#fb").className=ok?"ok":"no";sn[kf(cur)]=1;sf(lk,F);
+  if(!ok)msg+=(VO?"<br><button class='btn g' id='hr' style='width:auto;padding:6px 14px'>🔊 Hear again</button>":"")+"<br><small>Press Enter or tap here to continue. The voice is computer-generated and may not sound perfect.</small>";$("#fb").innerHTML=msg;$("#fb").className=ok?"ok":"no";sn[kf(cur)]=1;sf(lk,F);sw();
   hud();
   advT=setTimeout(adv,ok?1200:5000);
 }
@@ -401,7 +417,7 @@ function end(){
   const acc=asked?Math.round(right/asked*100):0,n=Object.keys(miss).length;
   $("#fd").textContent=right+" of "+asked+" correct ("+acc+"%). "+(score>=best&&score>0?"New record!":"Record for this selection: "+best+".")+(nm.length?" Verbs mastered this round: "+nm.join(", ")+".":"");
   $("#fe").innerHTML="<p><b>Revê os verbos</b>"+(n?". Underlined in red: the forms you missed":"")+(Object.keys(ax).length?(n?"; in yellow: the ones you got right without the accent":". In yellow: the forms you got right without the accent"):"")+".</p>"+tbl(cfg.t,miss);
-  $("#newv").textContent=(!WR&&G=="i"&&PICK.size>0)?"Escolher outros verbos":"Novos verbos";$("#wr2").style.display=Object.keys(F).some(k=>F[k]===-1)?"":"none";voiceStop();show("s2");window.scrollTo(0,0);
+  $("#newv").textContent=(!WR&&G=="i"&&PICK.size>0)?"Escolher outros verbos":"Novos verbos";$("#wr2").style.display=Object.keys(W).some(k=>W[k])?"":"none";voiceStop();show("s2");window.scrollTo(0,0);
 }
 document.querySelectorAll("#grp button").forEach(b=>b.onclick=()=>{
   G=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x==b));$("#nvw").style.display=G=="r"?"":"none";buildChips();
@@ -495,26 +511,28 @@ function refreshSel(){
   $("#go0").disabled=!SEL.length;buildChips();
 }
 function study(w){
-  WR=!!w;F=gf();$("#best").textContent="";Q=(!w&&G=="r")?NV*5:20;
+  WR=!!w;ld();$("#best").textContent="";Q=(!w&&G=="r")?NV*5:20;
   let nt="",fi=-1,fm=null,dn,all,src;
   if(w){
-    const bad={};Object.keys(F).forEach(k=>{if(F[k]===-1){const p=k.split("|");(bad[p[0]]=bad[p[0]]||new Set()).add(p[1])}});
+    const bad={};Object.keys(W).forEach(k=>{if(W[k]){const p=k.split("|");(bad[p[0]]=bad[p[0]]||new Set()).add(p[1])}});
     const bv=Object.keys(bad);
-    if(!bv.length){$("#best").textContent="No mistakes to practise yet. Play a few rounds first.";show("s0");return}
+    if(!bv.length){$("#best").textContent="Ainda não tens erros para praticar. Joga primeiro algumas rondas.";show("s0");return}
     vs=pickV(bv,4);vt={};vs.forEach(v=>vt[v]=TORD.filter(t=>bad[v].has(t)));
     const ts=TORD.filter(t=>vs.some(v=>vt[v].includes(t)));
     cfg={t:ts,s:Math.max(...ts.map(t=>LV[TLV[t]].s))};lk="wrong";all=bv;dn=v=>false;
-    nt="Practice round: only the forms you got wrong before. ";
+    nt="Ronda de prática: só as formas que erraste antes. ";
   }else{
     setCfg();const mm=gm(lk),a0=poolVerbs().filter(v=>cfg.t.some(t=>ing(v,t)&&forms(v,t).length));
     all=G=="i"&&IMODE=="pick"&&PICK.size?a0.filter(v=>PICK.has(v)):a0;
     if(!all.length){$("#best").textContent="With this selection there are no "+(G=="i"?"irregular ":G=="r"?"regular ":"")+"forms to practise. Try “All”, other tenses, or cumulative verbs.";show("s0");return}
     dn=v=>I[v]?vdone(v,lk,F):mm.includes(v);src=all.filter(v=>!dn(v));
-    if(!src.length){src=all;sm(lk,mm.filter(v=>!all.includes(v)));all.forEach(v=>{if(I[v])cfg.t.forEach(t=>get(v,t).forEach((a,i)=>delete F[v+"|"+t+"|"+i]))});sf(null,F);dn=v=>false;nt="You have mastered every verb in this selection, so the list has started again. "}
+    if(!src.length){src=all;sm(lk,mm.filter(v=>!all.includes(v)));all.forEach(v=>{if(I[v])cfg.t.forEach(t=>get(v,t).forEach((a,i)=>delete F[v+"|"+t+"|"+i]))});sf(null,F);dn=v=>false;nt="Já dominaste todos os verbos desta seleção, por isso a lista recomeçou. "}
     if(0){const fs=FAM.map(f=>f.filter(v=>src.includes(v))).filter(a=>a.length),rs=src.filter(v=>!FAM.flat().includes(v));for(let i=0;i<rs.length;i+=4)fs.push(rs.slice(i,i+4));fm=famPick(fs);fi=FAM.findIndex(f=>f.some(v=>fm.includes(v)));if(fi>=0&&FT[fi]&&FT[fi].some(t=>cfg.t.includes(t)))nt+=FN_EN[fi]+" "}
-    vs=pickV(fm||src,G=="r"?NV:4);markV(vs);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
+    const NN=G=="r"?NV:4;vs=pickV(src,NN);
+    if(vs.length<NN){const ex=pickV(all.filter(v=>!vs.includes(v)),NN-vs.length);if(ex.length){nt+="Só te "+(src.length==1?"resta 1 verbo":"restam "+src.length+" verbos")+" por dominar nesta seleção. Juntei "+ex.length+(ex.length==1?" verbo já dominado":" verbos já dominados")+" para a ronda ter "+(vs.length+ex.length)+" verbos. ";vs=vs.concat(ex)}}
+    markV(vs);vt={};vs.forEach(v=>vt[v]=cfg.t.filter(t=>ing(v,t)));
   }
-  $("#sn").textContent=nt+(w?"":"Verbs already mastered in this selection: "+all.filter(dn).length+" of "+all.length+".");
+  $("#sn").textContent=nt+(w?"":"Verbos já dominados nesta seleção: "+all.filter(dn).length+" de "+all.length+".");
   $("#ex").innerHTML="<div class='vt'><h3>Para que serve cada tempo</h3>"+cfg.t.map(t=>"<p style='margin:6px 0'><b>"+TL[t]+".</b> "+EXE[t]+"</p>").join("")+"</div>";
   $("#tb").innerHTML=tbl(cfg.t,null,true);show("s3");window.scrollTo(0,0);
 }
