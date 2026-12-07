@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lexicon version="1.0"
+      xmlns="http://www.w3.org/2005/01/pronunciation-lexicon"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.w3.org/2005/01/pronunciation-lexicon http://www.w3.org/TR/2007/CR-pronunciation-lexicon-20071212/pls.xsd"
+      alphabet="ipa" xml:lang="pt-PT">
+    <lexeme>
+        <grapheme>leem</grapheme>
+        <alias>lê-em</alias>
+    </lexeme>
+    <lexeme>
+        <grapheme>Leem</grapheme>
+        <alias>Lê-em</alias>
+    </lexeme>
+    <lexeme>
+        <grapheme>veem</grapheme>
+        <alias>vê-em</alias>
+    </lexeme>
+    <lexeme>
+        <grapheme>Veem</grapheme>
+        <alias>Vê-em</alias>
+    </lexeme>
+</lexicon>
